@@ -1,0 +1,40 @@
+-- Run this SQL to set up the SmartShop database
+
+CREATE DATABASE IF NOT EXISTS smartshop_db;
+USE smartshop_db;
+
+CREATE TABLE IF NOT EXISTS ss_users (
+  userID INT AUTO_INCREMENT PRIMARY KEY,
+  userName VARCHAR(100) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ss_products (
+  productID INT AUTO_INCREMENT PRIMARY KEY,
+  productName VARCHAR(150) NOT NULL,
+  category VARCHAR(100),
+  quantity INT DEFAULT 0,
+  price DECIMAL(10,2) NOT NULL,
+  createdDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS ss_customers (
+  customerID INT AUTO_INCREMENT PRIMARY KEY,
+  fullName VARCHAR(150) NOT NULL,
+  phoneNumber VARCHAR(20),
+  email VARCHAR(150),
+  address TEXT,
+  registrationDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS ss_sales (
+  saleID INT AUTO_INCREMENT PRIMARY KEY,
+  customerID INT,
+  productID INT,
+  quantity INT NOT NULL,
+  unitPrice DECIMAL(10,2) NOT NULL,
+  totalPrice DECIMAL(10,2) NOT NULL,
+  saleDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (customerID) REFERENCES ss_customers(customerID) ON DELETE SET NULL,
+  FOREIGN KEY (productID) REFERENCES ss_products(productID) ON DELETE SET NULL
+);
